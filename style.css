@@ -10,9 +10,6 @@
 
 [data-testid="stSidebar"] {
     background-color: __WARNA_PANEL__ !important;
-    width: 260px !important;
-    min-width: 260px !important;
-    max-width: 260px !important;
 }
 
 [data-testid="stHeader"] {
@@ -332,25 +329,14 @@
     max-width: 100% !important;
 }
 
-/* =========================================
-   LAPTOP DAN TABLET LEBAR
-   ========================================= */
-
+/* LAPTOP DAN TABLET LEBAR */
 @media (min-width: 641px) {
-    [data-testid="stSidebar"] {
-        width: 260px !important;
-        min-width: 260px !important;
-        max-width: 260px !important;
-    }
-
     .header-dashboard {
         padding: 28px 32px;
     }
 }
 
-/* =========================================
-   HP
-   ========================================= */
+/* HP */
 
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] {
