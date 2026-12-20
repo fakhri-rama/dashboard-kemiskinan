@@ -10,6 +10,10 @@
 
 [data-testid="stSidebar"] {
     background-color: __WARNA_PANEL__ !important;
+}
+
+/* Lebar hanya diterapkan saat sidebar benar-benar terbuka. */
+[data-testid="stSidebar"][aria-expanded="true"] {
     width: 260px !important;
     min-width: 260px !important;
     max-width: 260px !important;
@@ -343,8 +347,8 @@
    LAPTOP DAN TABLET LEBAR
    ========================================= */
 
-@media (min-width: 641px) {
-    [data-testid="stSidebar"] {
+@media (min-width: 1025px) {
+    [data-testid="stSidebar"][aria-expanded="true"] {
         width: 260px !important;
         min-width: 260px !important;
         max-width: 260px !important;
@@ -359,14 +363,15 @@
    HP
    ========================================= */
 
-@media (max-width: 640px) {
+/* Tablet dan mode desktop browser HP: gunakan susunan responsif. */
+@media (max-width: 1024px) {
     [data-testid="stMainBlockContainer"] {
         padding-left: 0.75rem !important;
         padding-right: 0.75rem !important;
         max-width: 100% !important;
     }
 
-    [data-testid="stSidebar"] {
+    [data-testid="stSidebar"][aria-expanded="true"] {
         width: min(85vw, 300px) !important;
         min-width: min(85vw, 300px) !important;
         max-width: min(85vw, 300px) !important;
