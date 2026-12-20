@@ -412,6 +412,7 @@ with tab1:
         'biru tua menunjukkan kemiskinan relatif tinggi.'
     )
 
+
 # Korelasi
 with tab2:
     st.subheader('Heatmap Korelasi Antarindikator')
@@ -419,8 +420,16 @@ with tab2:
     indikator = ['kemiskinan', 'ipm', 'tpt', 'rls']
     matriks = df[indikator].corr()
 
-    matriks.index = [NAMA[k] for k in indikator]
-    matriks.columns = [NAMA[k] for k in indikator]
+    # Label pendek agar muat di layar HP
+    label_pendek = {
+        'kemiskinan': 'Miskin (%)',
+        'ipm': 'IPM',
+        'tpt': 'TPT (%)',
+        'rls': 'RLS'
+    }
+
+    matriks.index = [label_pendek[k] for k in indikator]
+    matriks.columns = [label_pendek[k] for k in indikator]
 
     fig_heatmap = px.imshow(
         matriks,
@@ -428,86 +437,65 @@ with tab2:
         color_continuous_scale='RdBu_r',
         zmin=-1,
         zmax=1,
-        aspect='auto',
+        aspect='equal',
         title='Korelasi Pearson antarindikator'
     )
 
+    # Atur ukuran dan proporsi heatmap
+    fig_heatmap = grafik_tema(fig_heatmap)
+
     fig_heatmap.update_layout(
-        height=500,
-        coloraxis_colorbar_title='Korelasi (r)'
+        height=460,
+        autosize=True,
+        margin=dict(
+            l=75,
+            r=35,
+            t=65,
+            b=85
+        ),
+        coloraxis_colorbar=dict(
+            title='Korelasi (r)',
+            thickness=12,
+            len=0.75,
+            tickfont=dict(size=10)
+        ),
+        title=dict(
+            font=dict(size=16),
+            x=0.02
+        )
+    )
+
+    fig_heatmap.update_xaxes(
+        tickangle=-35,
+        tickfont=dict(size=10),
+        automargin=True
+    )
+
+    fig_heatmap.update_yaxes(
+        tickfont=dict(size=10),
+        automargin=True
+    )
+
+    fig_heatmap.update_traces(
+        textfont=dict(size=11)
     )
 
     st.plotly_chart(
-        grafik_tema(fig_heatmap),
-        use_container_width=True
+        fig_heatmap,
+        use_container_width=True,
+        config={
+            'responsive': True,
+            'displaylogo': False
+        }
     )
 
     st.caption(
         'Mendekati +1 berarti positif kuat, -1 negatif kuat, '
-        'dan 0 hubungan linear lemah.'
+        'dan 0 hubungan linear lemah. '
+        'Miskin = penduduk miskin, IPM = indeks pembangunan manusia, '
+        'TPT = tingkat pengangguran terbuka, RLS = rata-rata lama sekolah.'
     )
 
-    st.divider()
-
-    kiri, kanan = st.columns(2)
-
-    x = kiri.selectbox(
-        'Sumbu X',
-        list(NAMA),
-        format_func=lambda k: NAMA[k],
-        index=1
-    )
-
-    y = kanan.selectbox(
-        'Sumbu Y',
-        list(NAMA),
-        format_func=lambda k: NAMA[k],
-        index=0
-    )
-
-    if x == y:
-        st.warning('Pilih dua indikator yang berbeda.')
-    else:
-        r, n = hitung_korelasi(df, x, y)
-
-        sebar = df.copy()
-
-        sebar['warna'] = sebar['provinsi'].apply(
-            lambda p: 'Terpilih' if p == pilihan_prov else 'Lainnya'
-        )
-
-        fig3 = px.scatter(
-            sebar,
-            x=x,
-            y=y,
-            color='warna',
-            hover_name='provinsi',
-            color_discrete_map={
-                'Terpilih': WARNA['sorot'],
-                'Lainnya': WARNA['utama']
-            },
-            labels={
-                x: NAMA[x],
-                y: NAMA[y]
-            },
-            title=NAMA[y] + ' terhadap ' + NAMA[x] + ', 2024',
-            height=550
-        )
-
-        fig3.update_traces(marker=dict(size=10))
-        fig3.update_layout(showlegend=False)
-
-        st.plotly_chart(
-            grafik_tema(fig3),
-            use_container_width=True
-        )
-
-        st.metric('Koefisien korelasi Pearson (r)', f'{r:.3f}')
-        st.write(interpretasi(r) + f' (n = {n} provinsi).')
-
-        st.caption(
-            'Korelasi bukan sebab-akibat. Nilai ekstrem dapat memengaruhi hasil.'
-        )
 
 # Data
 with tab3:
